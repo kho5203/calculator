@@ -29,3 +29,34 @@ function operate(first, operator, second) {
     return divide(first, second);
   }
 }
+
+const allOperators = document.querySelectorAll(".operator");
+const allNumbers = document.querySelectorAll(".number");
+const clear = document.querySelector(".clear-button");
+const equals = document.querySelector(".equals");
+const display = document.querySelector(".display");
+
+let operator = "";
+let first = "";
+let second = "";
+
+allNumbers.forEach((number) => {
+  number.addEventListener("click", (event) => {
+    //   console.log(event);
+    if (operator === "") {
+      first += event.target.textContent;
+      display.textContent = first;
+    } else {
+      second += event.target.textContent;
+      display.textContent = second;
+    }
+  });
+});
+
+allOperators.forEach((opButton) => {
+  opButton.addEventListener("click", (event) => {
+    if (first !== "") {
+      operator = event.target.textContent;
+    }
+  });
+});
