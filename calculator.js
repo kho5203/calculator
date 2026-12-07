@@ -142,3 +142,17 @@ decimal.addEventListener("click", (event) => {
     }
   }
 });
+
+backspace.addEventListener("click", (event) => {
+  if (resetScreen === true) {
+    return;
+  }
+
+  if (operator === "") {
+    first = first.slice(0, -1);
+    display.textContent = first === "" ? "0" : first;
+  } else {
+    second = second.slice(0, -1);
+    display.textContent = second === "" ? "0" : second;
+  }
+});
