@@ -158,7 +158,7 @@ backspace.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  console.log(event);
+  //   console.log(event);
   const numSymbols = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
   const opSymbols = ["/", "+", "-", "*"];
   if (numSymbols.includes(event.key)) {
@@ -177,20 +177,15 @@ document.addEventListener("keydown", (event) => {
     });
   }
 
-  if (event.key === "Enter" || event.key === "=") {
+  const keys = {
+    Enter: equals,
+    "=": equals,
+    Backspace: backspace,
+    Escape: clear,
+    ".": decimal,
+  };
+  if (keys[event.key]) {
     event.preventDefault();
-    equals.click();
-  }
-
-  if (event.key === "Backspace") {
-    backspace.click();
-  }
-
-  if (event.key === "Escape") {
-    clear.click();
-  }
-
-  if (event.key === ".") {
-    decimal.click();
+    keys[event.key].click();
   }
 });
