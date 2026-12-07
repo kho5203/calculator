@@ -30,6 +30,10 @@ function operate(first, operator, second) {
   }
 }
 
+function roundToTwo(num) {
+  return Math.round((num + Number.EPSILON) * 100) / 100;
+}
+
 const allOperators = document.querySelectorAll(".operator");
 const allNumbers = document.querySelectorAll(".number");
 const clear = document.querySelector(".clear-button");
@@ -63,37 +67,40 @@ allOperators.forEach((opButton) => {
   opButton.addEventListener("click", (event) => {
     if (operator !== "" && first !== "" && second !== "") {
       let calc = operate(Number(first), operator, Number(second));
-      display.textContent = calc;
       if (calc === "You cannot divide by zero") {
         first = "";
         second = "";
         operator = "";
+        display.textContent = calc;
       } else {
-        first = String(calc);
+        first = String(roundToTwo(calc));
         second = "";
         operator = "";
+        display.textContent = roundToTwo(calc);
       }
     }
 
     if (first !== "") {
       operator = event.target.textContent;
     }
+    resetScreen = false;
   });
 });
 
 equals.addEventListener("click", (event) => {
   if (operator !== "" && first !== "" && second !== "") {
     let result = operate(Number(first), operator, Number(second));
-    display.textContent = result;
     if (result === "You cannot divide by zero") {
       first = "";
       second = "";
       operator = "";
+      display.textContent = result;
     } else {
-      first = String(result);
+      first = String(roundToTwo(result));
       second = "";
       operator = "";
       resetScreen = true;
+      display.textContent = roundToTwo(result);
     }
   }
 });
@@ -103,4 +110,5 @@ clear.addEventListener("click", (event) => {
   second = "";
   operator = "";
   display.textContent = "0";
+  resetScreen = false;
 });
