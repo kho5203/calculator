@@ -39,6 +39,8 @@ const allNumbers = document.querySelectorAll(".number");
 const clear = document.querySelector(".clear-button");
 const equals = document.querySelector(".equals");
 const display = document.querySelector(".display");
+const decimal = document.querySelector(".decimal");
+const backspace = document.querySelector(".backspace");
 
 let operator = "";
 let first = "";
@@ -111,4 +113,32 @@ clear.addEventListener("click", (event) => {
   operator = "";
   display.textContent = "0";
   resetScreen = false;
+});
+
+decimal.addEventListener("click", (event) => {
+  if (resetScreen === true) {
+    first = "0.";
+    resetScreen = false;
+    display.textContent = first;
+  }
+
+  if (operator === "") {
+    if (!first.includes(".")) {
+      if (first === "") {
+        first = "0.";
+      } else {
+        first += ".";
+      }
+      display.textContent = first;
+    }
+  } else {
+    if (!second.includes(".")) {
+      if (second === "") {
+        second = "0.";
+      } else {
+        second += ".";
+      }
+      display.textContent = second;
+    }
+  }
 });

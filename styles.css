@@ -69,9 +69,11 @@ button {
 }
 
 .clear-button,
-.row-five .number {
+.row-five .number,
+.backspace,
+.decimal {
   flex-grow: 1;
-  flex-basis: 350px;
+  flex-basis: 175px;
 }
 
 .row-two .number,
